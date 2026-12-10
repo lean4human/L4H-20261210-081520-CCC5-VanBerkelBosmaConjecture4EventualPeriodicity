@@ -24,6 +24,30 @@
           "value": "这族数列的前两项之和恰好等于第二项与第三项之差。定理 20 要求前两项之和至少比这个差大一。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound d = 3 and the parameter d = 5 are both included. The shift is strictly positive and the comparison applies at n = N as well as above N.",
+        "correspondence": {
+          "conclusion": "For every such d there are a positive shift q and a nonnegative cutoff N such that, at every n ≥ N, membership at n + q is equivalent to membership at n.",
+          "correspondence": "Reverse order is a storage convention for the prefix. Above each greatest known value, Nat.find applies the same greedy rule. Under d ≥ 3 its seed (d − 1) + d equals 2d − 1. The final equivalence compares the same characteristic values as in the paper.",
+          "definitions": "The target stores a reversed prefix, checks increasing triples of earlier values, and takes the least allowed value above the prefix head. Membership is the existence of a prefix containing the tested value.",
+          "hypotheses": "The parameter is a natural number at least three, which is equivalent to the manuscript’s integer condition. The three seeds are strictly increasing and positive throughout this domain.",
+          "reviewer": "site-review-AWqd3KkvgsIBK45-HM3ljkeg2gi9KqHM0RzQ1uV_o8M",
+          "scope": "This registered target is the first clause of Conjecture 4 for all d ≥ 3. The separate numerical assertion follows it on p. 3 and carries the exceptions d = 3 and d = 5.",
+          "source_statement": "Conjecture 4 on p. 3 of arXiv:2609.16843v2 first asserts ultimate periodicity for every d ≥ 3 in the family with seeds 1, d − 1, 2d − 1. The definitions on pp. 1–2 specify strict greedy generation and characteristic membership."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines its own forbidden test, least-successor recursion, and range. Solution.lean cites the separately pinned TrureTuring classification.",
+        "domains": "Paper parameters and seeds are positive integers with d ≥ 3. The nonnegative value cutoff, the positive shift and all values from the cutoff onward are represented by naturals.",
+        "evidence": {
+          "audit_sha256": "c38391d51c3d6723dc9b665dcb03ff8b0dad153d33f44dc50c937cd12f61be48",
+          "owner_pull_request": 1,
+          "proposal_sha256": "754959f8d546658e72d2c5457c8a8416fbf529b30714eb6c0e0a2d975a493c61"
+        },
+        "nonvacuity": "For example d = 3 lies in the domain and yields the seed list 1, 2, 5. Above every finite prefix there is an allowed next term because all sums from that prefix are bounded.",
+        "preparer": "site-publication-e5c12af8bbd1c8e1f5b8c10ffd8839113238797e",
+        "reviewer": "site-review-AWqd3KkvgsIBK45-HM3ljkeg2gi9KqHM0RzQ1uV_o8M",
+        "source_sha256": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523",
+        "target_digest": "c6250cace8013323e466b488bfacac6dea463ed3658e35fb4512d51d672a2d0f"
+      },
       "source": {
         "authors": [
           "Daan van Berkel",
@@ -35,7 +59,7 @@
         "revision": "e5c12af8bbd1c8e1f5b8c10ffd8839113238797e",
         "sha256": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6250cace8013323e466b488bfacac6dea463ed3658e35fb4512d51d672a2d0f"
     }
   }
