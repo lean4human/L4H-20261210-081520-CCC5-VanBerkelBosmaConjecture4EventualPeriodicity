@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameter ranges over all integers $d\\ge 3$, including $d=3$ and $d=5$.",
+      "id": "parameter-scope",
+      "lean_fragment": "∀ d : Nat, 3 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $S_d$ be the sequence starting with $1,d-1,2d-1$.",
+      "id": "initial-seeds",
+      "lean_fragment": "Nat.rec [(d - 1) + d, d - 1, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cannot be written as a sum of three distinct earlier terms.",
+      "id": "strict-three-sum",
+      "lean_fragment": "∃ x ∈ s, ∃ y ∈ s, ∃ z ∈ s, x < y ∧ y < z ∧ x + y + z = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each subsequent term is the least integer greater than the preceding term that cannot be written as a sum of three distinct earlier terms.",
+      "id": "least-successor",
+      "lean_fragment": "private theorem greedyThreeSumfreeNextExists (s : List Nat) :\n    ∃ n, s.headD 0 < n ∧ greedyThreeSumfreeForbidden s n = false := by\n  refine ⟨3 * s.sum + s.headD 0 + 1, by omega, ?_⟩\n  rw [Bool.eq_false_iff]\n  intro h\n  obtain ⟨x, hx, y, hy, z, hz, _, _, hsum⟩ := (greedyThreeSumfreeForbidden_iff s _).mp h\n  have hxBound := List.le_sum_of_mem hx\n  have hyBound := List.le_sum_of_mem hy\n  have hzBound := List.le_sum_of_mem hz\n  omega\n\n-- Prefixes are stored with the largest entry first.\nprivate def greedyThreeSumfreePrefix (d : Nat) : Nat → List Nat :=\n  Nat.rec [(d - 1) + d, d - 1, 1]\n    (fun _ s => Nat.find (greedyThreeSumfreeNextExists s) :: s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the characteristic sequence of the set of terms of $S_d$ is eventually periodic.",
+      "id": "range-membership",
+      "lean_fragment": "private def greedyThreeSumfreeMember (d n : Nat) : Prop :=\n  ∃ k, n ∈ greedyThreeSumfreePrefix d k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, for each such $d$ there exist integers $q>0$ and $N\\ge 0$ such that for every integer $n\\ge N$, $n+q$ is a term of $S_d$ if and only if $n$ is a term of $S_d$.",
+      "id": "eventual-positive-shift",
+      "lean_fragment": "∃ q : Nat, 0 < q ∧ ∃ N : Nat, ∀ n : Nat, N ≤ n →\n      (greedyThreeSumfreeMember d (n + q) ↔ greedyThreeSumfreeMember d n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5c12af8bbd1c8e1f5b8c10ffd8839113238797e",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the greedy range using least successors that avoid sums of three distinct earlier terms. It asks for a positive eventual membership shift for every parameter in the seeded family.",
+      "credit": "Daan van Berkel and Wieb Bosma posed the periodicity assertion in Conjecture 4 of arXiv:2609.16843v2. TrureTuring subsequently formalized a classification whose positive characteristic modulus yields this assertion.",
+      "motivation": "The sum of the first two seeds equals the gap between the second and third seeds. This is the boundary immediately below the seed-sum hypothesis of Theorem 20 in the paper.",
+      "statement": "For each integer $d\\ge 3$, let $S_d$ be the sequence starting with $1,d-1,2d-1$. Each subsequent term is the least integer greater than the preceding term that cannot be written as a sum of three distinct earlier terms. Prove that the characteristic sequence of the set of terms of $S_d$ is eventually periodic. In other words, for each such $d$ there exist integers $q>0$ and $N\\ge 0$ such that for every integer $n\\ge N$, $n+q$ is a term of $S_d$ if and only if $n$ is a term of $S_d$.",
+      "title": "Van Berkel–Bosma Conjecture 4 on eventual periodicity of greedy strict 3-sumfree sequences"
+    },
+    "zh": {
+      "contribution": "Lean 目标用避开三个互异先前项之和的最小后继定义贪心数列的取值集合，并要求每个参数都有使充分大整数的成员资格保持不变的正平移量。",
+      "credit": "Daan van Berkel 和 Wieb Bosma 在 arXiv:2609.16843v2 的猜想 4 中提出周期性断言。TrureTuring 随后形式化了这一族的分类，其中的正特征模数推出该断言。",
+      "motivation": "这族数列的前两项之和恰好等于第二项与第三项之差，恰好比原文定理 20 对种子和的下界少一。",
+      "statement": "对每个整数 $d\\ge 3$，令 $S_d$ 为以 $1,d-1,2d-1$ 为前三项的数列。此后每一项都是严格大于上一项且不能写成三个互异的先前项之和的最小整数。证明 $S_d$ 的取值集合的特征序列具有最终周期性。也就是说，对每个这样的 $d$，存在整数 $q>0$ 和 $N\\ge 0$，使得对每个整数 $n\\ge N$，$n+q$ 是 $S_d$ 的一项当且仅当 $n$ 是 $S_d$ 的一项。",
+      "title": "Van Berkel–Bosma 猜想 4 中贪心严格 3-无和数列的最终周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081520-CCC5-VanBerkelBosmaConjecture4EventualPeriodicity",
+  "review_scope": {
+    "boundary_cases": "The lower bound d = 3 and the parameter d = 5 are both included. The shift is strictly positive and the comparison applies at n = N as well as above N.",
+    "correspondence": {
+      "conclusion": "For every such d there are a positive shift q and a nonnegative cutoff N such that, at every n ≥ N, membership at n + q is equivalent to membership at n.",
+      "correspondence": "Reverse order is a storage convention for the prefix. Above each greatest known value, Nat.find applies the same greedy rule. Under d ≥ 3 its seed (d − 1) + d equals 2d − 1. The final equivalence compares the same characteristic values as in the paper.",
+      "definitions": "The target stores a reversed prefix, checks increasing triples of earlier values, and takes the least allowed value above the prefix head. Membership is the existence of a prefix containing the tested value.",
+      "hypotheses": "The parameter is a natural number at least three, which is equivalent to the manuscript’s integer condition. The three seeds are strictly increasing and positive throughout this domain.",
+      "reviewer": "site-review-AWqd3KkvgsIBK45-HM3ljkeg2gi9KqHM0RzQ1uV_o8M",
+      "scope": "This registered target is the first clause of Conjecture 4 for all d ≥ 3. The separate numerical assertion follows it on p. 3 and carries the exceptions d = 3 and d = 5.",
+      "source_statement": "Conjecture 4 on p. 3 of arXiv:2609.16843v2 first asserts ultimate periodicity for every d ≥ 3 in the family with seeds 1, d − 1, 2d − 1. The definitions on pp. 1–2 specify strict greedy generation and characteristic membership."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines its own forbidden test, least-successor recursion, and range. Solution.lean cites the separately pinned TrureTuring classification.",
+    "domains": "Paper parameters and seeds are positive integers with d ≥ 3. The nonnegative value cutoff, the positive shift and all values from the cutoff onward are represented by naturals.",
+    "nonvacuity": "For example d = 3 lies in the domain and yields the seed list 1, 2, 5. Above every finite prefix there is an allowed next term because all sums from that prefix are bounded.",
+    "preparer": "site-publication-e5c12af8bbd1c8e1f5b8c10ffd8839113238797e",
+    "reviewer": "site-review-AWqd3KkvgsIBK45-HM3ljkeg2gi9KqHM0RzQ1uV_o8M",
+    "source_sha256": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523",
+    "target_digest": "c6250cace8013323e466b488bfacac6dea463ed3658e35fb4512d51d672a2d0f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daan van Berkel",
+      "Wieb Bosma"
+    ],
+    "locator": "§1, printed and PDF p. 3, Conjecture 4, first clause. The greedy rule and characteristic sequence are defined on pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Van Berkel and Bosma posed the periodicity assertion in Conjecture 4 of v2. The fixed TrureTuring theorem classification determines the range and the least positive characteristic modulus for every parameter in this family. Its characteristic-period criterion yields an eventual positive shift by choosing that modulus.",
+    "revision": "e5c12af8bbd1c8e1f5b8c10ffd8839113238797e",
+    "sha256": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523"
+  },
+  "source_digest": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523",
+  "sources": {
+    "README.md": {
+      "sha256": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def greedyThreeSumfreeForbidden (s : List Nat) (n : Nat) : Bool :=\n  s.any fun x => s.any fun y => s.any fun z => decide (x < y ∧ y < z ∧ x + y + z = n)\n\nprivate theorem greedyThreeSumfreeForbidden_iff (s : List Nat) (n : Nat) :\n    greedyThreeSumfreeForbidden s n = true ↔\n      ∃ x ∈ s, ∃ y ∈ s, ∃ z ∈ s, x < y ∧ y < z ∧ x + y + z = n := by\n  simp [greedyThreeSumfreeForbidden, List.any_eq_true]\n\nprivate theorem greedyThreeSumfreeNextExists (s : List Nat) :\n    ∃ n, s.headD 0 < n ∧ greedyThreeSumfreeForbidden s n = false := by\n  refine ⟨3 * s.sum + s.headD 0 + 1, by omega, ?_⟩\n  rw [Bool.eq_false_iff]\n  intro h\n  obtain ⟨x, hx, y, hy, z, hz, _, _, hsum⟩ := (greedyThreeSumfreeForbidden_iff s _).mp h\n  have hxBound := List.le_sum_of_mem hx\n  have hyBound := List.le_sum_of_mem hy\n  have hzBound := List.le_sum_of_mem hz\n  omega\n\n-- Prefixes are stored with the largest entry first.\nprivate def greedyThreeSumfreePrefix (d : Nat) : Nat → List Nat :=\n  Nat.rec [(d - 1) + d, d - 1, 1]\n    (fun _ s => Nat.find (greedyThreeSumfreeNextExists s) :: s)\n\nprivate def greedyThreeSumfreeMember (d n : Nat) : Prop :=\n  ∃ k, n ∈ greedyThreeSumfreePrefix d k\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : Nat, 3 ≤ d →\n    ∃ q : Nat, 0 < q ∧ ∃ N : Nat, ∀ n : Nat, N ≤ n →\n      (greedyThreeSumfreeMember d (n + q) ↔ greedyThreeSumfreeMember d n)\n",
+    "state": "preparing",
+    "target_digest": "c6250cace8013323e466b488bfacac6dea463ed3658e35fb4512d51d672a2d0f"
+  },
+  "target_id": "proposition"
+}

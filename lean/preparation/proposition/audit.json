@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The values d = 3, d = 4 and d = 5 all satisfy the guard. The paper places its two exceptions after the first clause.",
+      "clause": "parameter-scope",
+      "conclusion": "The target demands the eventual-periodicity assertion for each admissible d, with witnesses chosen after d.",
+      "definitions": "Integers satisfying d ≥ 3 are represented exactly by the natural numbers satisfying Lean’s guard 3 ≤ d.",
+      "dependencies": "Natural order suffices for the parameter domain. The paper’s Theorem 20 imposes a seed-sum bound outside this family.",
+      "hypotheses": "The single parameter condition is 3 ≤ d. At this bound the three seed values are positive and strictly increasing.",
+      "nonvacuity": "The guard holds already at d = 3, whose seeds are 1, 2 and 5, and it admits every larger natural number.",
+      "quantifiers": "The outer quantifier ranges over every d, before the existential period and threshold witnesses.",
+      "scope_and_credit": "Van Berkel and Bosma quantify over every d ≥ 3 in the first clause. The following clause makes separate numerical claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 3 the stored prefix is [5, 2, 1]. At d = 5 it is [9, 4, 1]. Both use the same recursion.",
+      "clause": "initial-seeds",
+      "conclusion": "The zero-step prefix contains exactly the three specified seeds and puts the greatest one at the head.",
+      "definitions": "The reverse of the increasing seed list has head (d − 1) + d = 2d − 1, middle d − 1 and last 1.",
+      "dependencies": "Nat.rec supplies the base case. The reverse representation lets List.headD read the most recent term.",
+      "hypotheses": "The condition d ≥ 3 makes 1 < d − 1 < 2d − 1 and makes natural subtraction agree with integer subtraction here.",
+      "nonvacuity": "The base prefix has three members, giving the successor rule a defined previous maximum at its first use.",
+      "quantifiers": "The base list is fixed uniformly for every d satisfying the outer guard, without a choice of seed values.",
+      "scope_and_credit": "The authors specify the three seeds in Conjecture 4 and the increasing initialization convention on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ordering condition excludes using any value twice. It includes sums formed from the three distinct seeds at the first step.",
+      "clause": "strict-three-sum",
+      "conclusion": "The Boolean true condition detects precisely a forbidden triple sum. The next-term predicate requires the Boolean to be false.",
+      "definitions": "A sum of three mutually distinct naturals can be sorted into x < y < z. Conversely these inequalities ensure all three values differ.",
+      "dependencies": "The Boolean test uses List.any and decidable arithmetic, and greedyThreeSumfreeForbidden_iff expresses its exact meaning.",
+      "hypotheses": "The prefix contains the earlier entries. Addition on naturals agrees with integer addition on these positive values.",
+      "nonvacuity": "At d = 3, the initial prefix contains 1, 2 and 5, so its test rejects 8 as a sum of three distinct earlier terms.",
+      "quantifiers": "The existential test ranges over three values drawn from the same prefix that precedes the candidate term.",
+      "scope_and_credit": "This is the strict case of the authors’ definition on p. 1, specialized to three distinct values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A candidate equal to the head fails the strict inequality. The default head value zero is unreachable on every generated prefix.",
+      "clause": "least-successor",
+      "conclusion": "Every step appends in chronological order the first allowed larger value, realizing exactly the paper’s greedy recurrence.",
+      "definitions": "Nat.find selects the least n strictly above the head whose forbidden Boolean is false. Cons puts that new maximum first.",
+      "dependencies": "Mathlib supplies Nat.find and finite-list sum bounds. Each term exists by the local witness argument in the target file.",
+      "hypotheses": "The prefix begins with three seeds and the recursion only extends it, so the head always exists and holds the preceding value.",
+      "nonvacuity": "The explicit witness 3 * s.sum + s.headD 0 + 1 exceeds both the head and every sum of three entries from the list.",
+      "quantifiers": "One successor is chosen for each finite prefix by a minimum over all natural candidates with the two required properties.",
+      "scope_and_credit": "The least-successor rule is the greedy requirement in the paper’s definition. The target represents it using reverse prefixes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Stage zero includes the three seeds. The value zero never occurs in the generated prefixes for admissible d.",
+      "clause": "range-membership",
+      "conclusion": "The predicate identifies exactly the positions where the characteristic sequence has value one.",
+      "definitions": "Membership in at least one prefix is membership in the union of all prefixes, which is the set of terms of the increasing sequence.",
+      "dependencies": "The membership representation depends on the local prefix recursion and the list membership predicate from Mathlib.",
+      "hypotheses": "Each prefix extends the preceding one by a single new value, so every prior seed and successor continues to represent a sequence term.",
+      "nonvacuity": "The range contains all three seeds at stage zero and contains arbitrarily large values by strict increase at every step.",
+      "quantifiers": "The membership predicate quantifies existentially over all prefix stages for each fixed natural value n.",
+      "scope_and_credit": "The authors explicitly explain characteristic-sequence periodicity on pp. 1–2, then use that convention in Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test includes n = N and excludes q = 0. Increasing N to max(N, 1) reconciles indexing from one with natural indexing. A positive shift can be doubled by applying the equivalence twice, so a modulus of at least two can always be used.",
+      "clause": "eventual-positive-shift",
+      "conclusion": "The biconditional gives both implications of preservation of characteristic membership under the shift by q.",
+      "definitions": "The threshold N applies to the natural value being tested. Membership at n + q agrees with membership at n in the characteristic tail.",
+      "dependencies": "The statement uses the local greedy membership predicate. The cited classification supplies a positive shift separately in Solution.lean.",
+      "hypotheses": "Lean’s Nat imposes N ≥ 0, the conjunction adds q > 0, and the implication restricts n to n ≥ N.",
+      "nonvacuity": "For any chosen natural N the tested tail contains N and all larger integers, so the universal assertion covers infinitely many values.",
+      "quantifiers": "For each admissible d, choose a positive q and a cutoff N before universally quantifying over the values n at or above N.",
+      "scope_and_credit": "The target states the first clause of Van Berkel and Bosma’s conjecture. TrureTuring is credited separately for the positive-shift classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "754959f8d546658e72d2c5457c8a8416fbf529b30714eb6c0e0a2d975a493c61",
+  "repository": "lean4human/L4H-20261210-081520-CCC5-VanBerkelBosmaConjecture4EventualPeriodicity",
+  "reviewer_operation": "site-review-AWqd3KkvgsIBK45-HM3ljkeg2gi9KqHM0RzQ1uV_o8M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s mathematical statement and assumptions cover the first clause of Conjecture 4 in version 2. The audit accounts for the parameter and its lower bound, the ordered seeds, distinct earlier values, the least allowed successor, the range that determines the characteristic sequence, and both directions of periodic membership at every value from an existential cutoff onward. Pages 1–2 supply the definitions, and p. 3 limits the two exceptional parameters to the subsequent numerical clause.",
+  "source_digest": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523",
+  "target_id": "proposition"
+}
