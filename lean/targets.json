@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081520-CCC5-VanBerkelBosmaConjecture4EventualPeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 3$, let $S_d$ be the sequence starting with $1,d-1,2d-1$. Each subsequent term is the least integer greater than the preceding term that cannot be written as a sum of three distinct earlier terms. Prove that the characteristic sequence of the set of terms of $S_d$ is eventually periodic. In other words, for each such $d$ there exist integers $q>0$ and $N\\ge 0$ such that for every integer $n\\ge N$, $n+q$ is a term of $S_d$ if and only if $n$ is a term of $S_d$.",
+          "title": "Van Berkel–Bosma Conjecture 4 on eventual periodicity of greedy strict 3-sumfree sequences",
+          "value": "This family has the sum of its first two seeds equal to the gap between the second and third seeds. Theorem 20 assumes that the sum is at least one greater than the gap."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 3$，令 $S_d$ 为以 $1,d-1,2d-1$ 为前三项的数列。此后每一项都是严格大于上一项且不能写成三个互异的先前项之和的最小整数。证明 $S_d$ 的取值集合的特征序列具有最终周期性。也就是说，对每个这样的 $d$，存在整数 $q>0$ 和 $N\\ge 0$，使得对每个整数 $n\\ge N$，$n+q$ 是 $S_d$ 的一项当且仅当 $n$ 是 $S_d$ 的一项。",
+          "title": "Van Berkel–Bosma 猜想 4 中贪心严格 3-无和数列的最终周期性",
+          "value": "这族数列的前两项之和恰好等于第二项与第三项之差。定理 20 要求前两项之和至少比这个差大一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daan van Berkel",
+          "Wieb Bosma"
+        ],
+        "locator": "§1, printed and PDF p. 3, Conjecture 4, first clause. The greedy rule and characteristic sequence are defined on pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Van Berkel and Bosma posed the periodicity assertion in Conjecture 4 of v2. The fixed TrureTuring theorem classification determines the range and the least positive characteristic modulus for every parameter in this family. Its characteristic-period criterion yields an eventual positive shift by choosing that modulus.",
+        "revision": "e5c12af8bbd1c8e1f5b8c10ffd8839113238797e",
+        "sha256": "f74cea74a8bff657fbaa07632bf2842912f168ceeb48adc39e5c5a2e73c88523"
+      },
+      "state": "preparing",
+      "target_digest": "c6250cace8013323e466b488bfacac6dea463ed3658e35fb4512d51d672a2d0f"
+    }
+  }
 }
